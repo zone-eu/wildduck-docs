@@ -17,7 +17,7 @@ WildDuck is part of the Zone Mail Suite — a collection of components that toge
 | **WildDuck** | IMAP/POP3 server + HTTP API | IMAP: 9993, POP3: 9995, API: 8080 |
 | **WildDuck MCP** (optional) | Read-only mail access for MCP clients | 8082 |
 | **WildDuck metrics** (optional) | Prometheus monitoring | 8081 |
-| **Haraka** + haraka-plugin-wildduck | Inbound SMTP (receiving mail) | 25 |
+| **Kirin** + kirin-plugin-wildduck | Inbound SMTP (receiving mail) | Public MX: 25 |
 | **ZoneMTA** + zonemta-wildduck | Outbound SMTP (sending mail) | 587 |
 | **Rspamd** | Spam filtering | 11333 |
 | **MongoDB** | Persistent storage | 27017 |
@@ -25,19 +25,19 @@ WildDuck is part of the Zone Mail Suite — a collection of components that toge
 
 ## Inbound Mail Flow
 
-When an email arrives from the internet:
+The [inbound SMTP server](/docs/architecture/inbound-smtp) receives mail for your domains. Kirin is the recommended receiver for new deployments. Existing deployments can also use Haraka.
 
 ```
 Internet
   ↓
-MX record → Haraka (port 25)
+MX record → Kirin (port 25)
   ↓
-Rspamd spam check
+Recipient validation and rate limits
   ↓
-haraka-plugin-wildduck
-  ├── Validates recipient exists
-  ├── Checks user quota
-  ├── Applies SPF/DKIM/DMARC/ARC verification
+Rspamd spam check (when enabled)
+  ↓
+kirin-plugin-wildduck delivers accepted messages
+  ├── Processes SPF, DKIM, DMARC, ARC, and BIMI
   ├── Applies message filters (forward, autoreply, etc.)
   └── Stores message in MongoDB, attachment payloads in GridFS or S3
   ↓
@@ -72,7 +72,7 @@ Messages can also be submitted via the WildDuck HTTP API (`POST /users/:user/sub
 The mail suite can be deployed without a single point of failure by replicating its application services and storage:
 
 - **WildDuck**: Run multiple instances behind a TCP load balancer (e.g., HAProxy). Users can connect to any instance.
-- **Haraka**: Run multiple MX servers. DNS MX records handle distribution.
+- **Kirin** scales horizontally as a single process per container. Run multiple replicas behind a TCP load balancer or publish multiple MX hosts.
 - **ZoneMTA**: Run multiple submission servers behind a load balancer.
 - **MongoDB**: Use replica sets for high availability, sharding for horizontal scaling.
 - **Redis**: Use Redis Sentinel for automatic failover.
@@ -101,6 +101,8 @@ Redis serves several purposes in the mail suite:
 ## Related Repositories
 
 - [WildDuck](https://github.com/zone-eu/wildduck) — Core IMAP/POP3/API server
+- [Kirin](https://github.com/zone-eu/kirin) — TypeScript inbound SMTP server
+- [kirin-plugin-wildduck](https://github.com/zone-eu/kirin-plugin-wildduck) — Kirin delivery plugin for WildDuck
 - [Haraka](https://github.com/haraka/Haraka) — SMTP server framework
 - [haraka-plugin-wildduck](https://github.com/zone-eu/haraka-plugin-wildduck) — Haraka plugin for WildDuck integration
 - [ZoneMTA](https://github.com/zone-eu/zone-mta) — Outbound SMTP relay

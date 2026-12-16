@@ -14,13 +14,13 @@ Since version 1.53.0, newly stored messages use a versioned MIME tree that prese
 Upgrade the processes that serve messages before processes that write the new format:
 
 1. Upgrade WildDuck's IMAP, POP3, API, worker, and task processes.
-2. Upgrade `haraka-plugin-wildduck`, `zonemta-wildduck`, and other services that embed WildDuck handlers.
+2. Upgrade the deployed SMTP integrations (`kirin-plugin-wildduck`, `haraka-plugin-wildduck`, and `zonemta-wildduck`), along with other services that embed WildDuck handlers.
 
 An older reader cannot correctly reconstruct every message written with the new format. Avoid mixing older readers with upgraded writers. Before enabling S3 attachment storage, also complete the [attachment backend rollout](/docs/operations/attachment-storage#mixed-storage-and-rollout) across all readers and writers.
 
 ## Logging
 
-WildDuck sends gelf-formatted log messages to a Graylog server. Set `log.gelf.enabled=true` in [config](https://github.com/zone-eu/wildduck/blob/master/config/default.toml) to use it. Also make sure that the same Gelf settings are set for _zonemta-wildduck_ and _haraka-plugin-wildduck_ in order to get consistent logs about messages throughout the system.
+WildDuck sends GELF-formatted logs to Graylog. Set `log.gelf.enabled=true` in the [WildDuck configuration](https://github.com/zone-eu/wildduck/blob/master/config/default.toml). Use the same Graylog destination in the delivery plugin settings for Kirin or Haraka and in `zonemta-wildduck` to follow messages across services.
 
 > Graylog logging replaces previously used 'messagelog' database collection
 

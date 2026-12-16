@@ -4,25 +4,34 @@ import Head from '@docusaurus/Head';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import styles from './index.module.css';
 import HomepageFeatures from '@site/src/components/HomepageFeatures';
 import Heading from '@theme/Heading';
 
 function HomepageHeader() {
     const { siteConfig } = useDocusaurusContext();
+    const mascot = useBaseUrl('/img/sprites/logo.png');
 
     return (
-        <header className={clsx('hero hero--primary', styles.heroBanner)}>
-            <div className="container">
-                <Heading as="h1" className="hero__title">
-                    <img src="img/favicon.ico" style={{ height: '2.75rem', width: 'auto', marginRight: '1rem', paddingTop: '0.5rem' }} />
-                    {siteConfig.title}
-                </Heading>
-                <p className="hero__subtitle">{siteConfig.tagline}</p>
-                <div className={styles.buttons}>
-                    <Link className="button button--secondary button--lg" to="/docs/getting-started/introduction">
-                        Get Started
-                    </Link>
+        <header className={styles.heroBanner}>
+            <div className={clsx('container', styles.heroLayout)}>
+                <div>
+                    <Heading as="h1" className={styles.heroTitle}>
+                        {siteConfig.title}
+                    </Heading>
+                    <p className={styles.heroSubtitle}>{siteConfig.tagline}</p>
+                    <div className={styles.buttons}>
+                        <Link className="button button--primary" to="/docs/getting-started/introduction">
+                            Get Started
+                        </Link>
+                        <Link className={clsx('button', styles.secondaryButton)} to="/docs/category/wildduck-api">
+                            API Reference
+                        </Link>
+                    </div>
+                </div>
+                <div className={styles.heroArt}>
+                    <img src={mascot} alt="" width="271" height="307" />
                 </div>
             </div>
         </header>

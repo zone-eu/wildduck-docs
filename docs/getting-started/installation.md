@@ -8,7 +8,7 @@ title: Installation
 ![Installing WildDuck](/img/sprites/wiring_server.png)
 
 
-WildDuck itself is an IMAP, POP3, and HTTP API server. Together with [Haraka](/docs/architecture/inbound-smtp) (inbound SMTP) and [ZoneMTA](/docs/architecture/outbound-smtp) (outbound SMTP), it functions as a complete mail server. Below are instructions for installing a complete mail server, or only WildDuck itself.
+WildDuck provides IMAP, POP3, and an HTTP API. A complete mail server also uses [Kirin](/docs/architecture/inbound-smtp#kirin) or [Haraka](/docs/architecture/inbound-smtp#haraka) for inbound SMTP and [ZoneMTA](/docs/architecture/outbound-smtp) for outbound SMTP.
 
 ## Requirements
 
@@ -29,7 +29,7 @@ This method can be used on both new or existing servers, no matter the distro. I
 
 [Installation instructions](https://github.com/nodemailer/wildduck-dockerized)
 
-The `docker-compose.yml` together with the default configuration script will set up all required dependencies and services, including Let's Encrypt based certs, to run WildDuck as a mail server.
+The default Compose stack uses Kirin with the WildDuck delivery and Rspamd plugins. It supports provided TLS certificates or Let's Encrypt. The earlier Haraka workflow is available in the [legacy Haraka stack](https://github.com/nodemailer/wildduck-dockerized/tree/master/legacy-haraka).
 
 ## WildDuck only
 ### Manual install

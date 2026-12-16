@@ -13,7 +13,7 @@ title: Encryption
 WildDuck can encrypt all stored messages with a user's public PGP key. When enabled, messages are encrypted at rest in the database, and only the user with the corresponding private key can decrypt them.
 
 Encryption applies to messages from all sources:
-- Messages received via inbound SMTP (Haraka with haraka-plugin-wildduck)
+- Messages received by [Kirin or Haraka](/docs/architecture/inbound-smtp) with the corresponding WildDuck delivery plugin
 - Messages uploaded via IMAP (Drafts, Sent Mail, etc.)
 - Messages uploaded by the MSA (zonemta-wildduck, e.g., sent message copies)
 

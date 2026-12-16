@@ -12,7 +12,7 @@ WildDuck has a built-in message filtering system. This is conceptually similar t
 
 ## How Filters Work
 
-When a message is received (via Haraka inbound SMTP), WildDuck evaluates all applicable filters in order. Each filter consists of a **query** (conditions to match) and an **action** (what to do with matching messages).
+When a message arrives through the [inbound SMTP server](/docs/architecture/inbound-smtp), WildDuck evaluates all applicable filters in order. Each filter consists of a **query** (conditions to match) and an **action** (what to do with matching messages).
 
 Filters are evaluated for every incoming message in `_id` order (normally creation order). Multiple filters can match the same message. For actions that take a single value, the first matching filter that sets that action wins. Labels and forwarding targets from matching filters are combined. Domain allow/block rules are considered before user filters, and the spam-level policy is applied after them. A filter that explicitly chooses a destination mailbox takes precedence over routing to Junk.
 
