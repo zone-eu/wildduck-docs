@@ -37,7 +37,7 @@ Connection, request, stalled-read, and slow-reader timeouts are configurable. Se
 
 The preferred backend applies to **new attachment hashes**. An existing hash keeps its recorded backend, so switching to S3 neither migrates existing attachments nor uploads a second copy of an existing GridFS attachment. Reads use the backend recorded in each catalog entry.
 
-Before creating any S3-backed records, upgrade every process that reads or writes messages and give it the same S3 settings. This includes WildDuck's API, IMAP, POP3, LMTP, and task processes, plus Haraka and ZoneMTA integrations that embed WildDuck. Their own configuration must include the `attachments` block too.
+Before creating any S3-backed records, upgrade every process that reads or writes messages and give it the same S3 settings. This includes WildDuck's API, IMAP, POP3, LMTP, and task processes, plus the WildDuck plugins for Kirin, Haraka, and ZoneMTA wherever deployed. Each plugin needs a matching `attachments` configuration.
 
 Keep S3 configuration available on all readers while any S3-backed attachments exist. Switching `type` back to `gridstore` changes the preferred destination for new hashes. Existing S3 attachments still require S3 access. A failed S3 upload fails the message operation with a temporary error rather than falling back to GridFS.
 

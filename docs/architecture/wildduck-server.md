@@ -22,7 +22,7 @@ WildDuck runs the following services (each can be independently enabled/disabled
 | Metrics (disabled by default) | 8081 | Prometheus HTTP | [Monitoring](/docs/operations/monitoring) |
 | MCP (disabled by default) | 8082 | Streamable HTTP | [Read-only mail tools](/docs/security/mcp) |
 
-These listeners support TLS. The API, metrics, and MCP listeners bind to loopback by default. An additional LMTP listener is available for local testing. Use Haraka and ZoneMTA for production SMTP traffic.
+These listeners support TLS. The API, metrics, and MCP listeners bind to loopback by default. An additional LMTP listener is available for local testing. Use [Kirin or Haraka](/docs/architecture/inbound-smtp) for production inbound SMTP and [ZoneMTA](/docs/architecture/outbound-smtp) for outbound SMTP.
 
 ## Stateless Design
 

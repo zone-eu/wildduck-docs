@@ -11,7 +11,7 @@ title: FAQ
 ## Does it work?
 
 Yes, it does. You can run the server and get a working IMAP and POP3 server for mail store, an
-[HTTP API](/docs/category/http-api) server to manage users and messages, and combine it with [Haraka](/docs/architecture/inbound-smtp) for receiving inbound email and [ZoneMTA](/docs/architecture/outbound-smtp) for sending outbound email. All handled by Node.js, MongoDB and Redis, no additional dependencies needed. Provided
+[HTTP API](/docs/category/http-api) server to manage users and messages, and combine it with [Kirin](/docs/architecture/inbound-smtp#kirin) for receiving email and [ZoneMTA](/docs/architecture/outbound-smtp) for sending email. Provided
 services can be disabled and enabled one by one so, for example you could process just IMAP in one host and the API in another.
 
 ## How is security implemented in WildDuck?

@@ -10,7 +10,7 @@ title: Introduction
 WildDuck is a scalable no-SPOF IMAP/POP3 mail server. WildDuck uses a distributed database (sharded + replicated MongoDB) as a backend for storing all data,
 including emails.
 
-WildDuck is part of the Zone Mail Suite — together with [Haraka](/docs/architecture/inbound-smtp) (inbound SMTP) and [ZoneMTA](/docs/architecture/outbound-smtp) (outbound SMTP), it forms a complete email server solution. See the [Architecture Overview](/docs/architecture/overview) for how the components work together.
+WildDuck is part of the Zone Mail Suite. Pair it with [Kirin](/docs/architecture/inbound-smtp#kirin) for inbound SMTP and [ZoneMTA](/docs/architecture/outbound-smtp) for outbound SMTP. See the [Architecture Overview](/docs/architecture/overview) for how the components work together.
 
 WildDuck tries to follow Gmail in product design. If there's a decision to be made then usually the answer is to do whatever Gmail has done.
 

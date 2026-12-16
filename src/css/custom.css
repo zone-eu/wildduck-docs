@@ -1,86 +1,180 @@
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
-
-/* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #2b7a9e;
-  --ifm-color-primary-dark: #266d8e;
-  --ifm-color-primary-darker: #246786;
-  --ifm-color-primary-darkest: #1d546e;
-  --ifm-color-primary-light: #3087ae;
-  --ifm-color-primary-lighter: #3290b8;
-  --ifm-color-primary-lightest: #45a3cb;
-  --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
-  --ifm-font-family-base: 'Montserrat', sans-serif;
-  --ifm-heading-font-family: 'Montserrat', sans-serif;
-  --api-method-get-color: #1f8b4c;
-  --api-method-put-color: #1e6fd9;
-  --api-method-post-color: var(--openapi-code-green);
-  --api-method-delete-color: var(--openapi-code-red);
-  --api-method-patch-color: var(--openapi-code-orange);
+    --ifm-font-family-base: 'Geist', system-ui, sans-serif;
+    --ifm-font-weight-semibold: 600;
+    --ifm-heading-font-weight: 650;
+    --ifm-line-height-base: 1.65;
+    --ifm-code-font-size: 90%;
+
+    --ifm-color-primary: #326748;
+    --ifm-color-primary-dark: #2d5c40;
+    --ifm-color-primary-darker: #285138;
+    --ifm-color-primary-darkest: #20432e;
+    --ifm-color-primary-light: #3c7252;
+    --ifm-color-primary-lighter: #437758;
+    --ifm-color-primary-lightest: #4a7c5e;
+    --ifm-color-primary-contrast-background: #e8f0e5;
+    --ifm-color-primary-contrast-foreground: #20432e;
+    --ifm-color-content: #202c24;
+    --ifm-color-content-secondary: #506056;
+    --ifm-background-color: #fcfdfb;
+    --ifm-background-surface-color: #f5f8f3;
+
+    --wd-border: #d7e1d6;
+    --wd-tint: #e8f0e5;
+    --wd-hero-panel: #dbe8da;
+    --wd-hero-grid: #cbdcca;
+
+    --ifm-global-radius: 4px;
+    --ifm-button-border-radius: var(--ifm-global-radius);
+    --ifm-card-border-radius: var(--ifm-global-radius);
+    --ifm-breadcrumb-border-radius: var(--ifm-global-radius);
+    --ifm-hover-overlay: var(--wd-tint);
+    --ifm-menu-color: var(--ifm-color-content-secondary);
+    --ifm-menu-color-background-active: var(--wd-tint);
+    --ifm-navbar-background-color: var(--ifm-background-color);
+    --ifm-navbar-shadow: none;
+    --ifm-toc-border-color: var(--wd-border);
+    --ifm-table-border-color: var(--wd-border);
+    --ifm-code-background: var(--ifm-background-surface-color);
+    --docusaurus-highlighted-code-line-bg: rgba(50, 103, 72, 0.12);
+
+    --api-method-get-color: #326748;
+    --api-method-put-color: #45666a;
+    --api-method-post-color: #526638;
+    --api-method-delete-color: #a14846;
+    --api-method-patch-color: #8a5527;
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
-[data-theme='dark'] {
-  --ifm-color-primary: #56b4d3;
-  --ifm-color-primary-dark: #3fa8cb;
-  --ifm-color-primary-darker: #36a1c7;
-  --ifm-color-primary-darkest: #2b86a8;
-  --ifm-color-primary-light: #6dbfdb;
-  --ifm-color-primary-lighter: #76c3dd;
-  --ifm-color-primary-lightest: #96d2e6;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
-  --api-method-get-color: #2fbf71;
-  --api-method-put-color: #5aa9ff;
+html[data-theme='dark'] {
+    --ifm-color-primary: #a4cdb0;
+    --ifm-color-primary-dark: #96c5a4;
+    --ifm-color-primary-darker: #8fbe9d;
+    --ifm-color-primary-darkest: #82b290;
+    --ifm-color-primary-light: #b6d7bf;
+    --ifm-color-primary-lighter: #c0dec8;
+    --ifm-color-primary-lightest: #d1e8d7;
+    --ifm-color-primary-contrast-background: var(--wd-tint);
+    --ifm-color-primary-contrast-foreground: #d1e8d7;
+    --ifm-color-content: #e7eee8;
+    --ifm-color-content-secondary: #b2c2b7;
+    --ifm-background-color: #151d18;
+    --ifm-background-surface-color: #1b261e;
+
+    --wd-border: #344639;
+    --wd-tint: #223327;
+    --wd-hero-panel: #293d2e;
+    --wd-hero-grid: #364d3c;
+
+    --ifm-code-background: var(--ifm-background-surface-color);
+    --docusaurus-highlighted-code-line-bg: rgba(164, 205, 176, 0.15);
 }
 
-/* Sidebar Method labels */
-.api-method>.menu__link {
-  align-items: center;
-  justify-content: start;
+.button--primary:not(.button--outline),
+.button--primary.button--outline:hover {
+    --ifm-button-color: var(--ifm-background-color);
 }
 
-.api-method>.menu__link::before {
-  width: 50px;
-  height: 20px;
-  font-size: 12px;
-  line-height: 20px;
-  text-transform: uppercase;
-  font-weight: 600;
-  border-radius: 0.25rem;
-  border: 1px solid;
-  margin-right: var(--ifm-spacing-horizontal);
-  text-align: center;
-  flex-shrink: 0;
-  border-color: transparent;
-  color: white;
+.navbar {
+    border-bottom: 1px solid var(--wd-border);
 }
 
-.get>.menu__link::before {
-  content: "get";
-  background-color: var(--api-method-get-color);
+.navbar__title {
+    letter-spacing: -0.02em;
 }
 
-.put>.menu__link::before {
-  content: "put";
-  background-color: var(--api-method-put-color);
+.navbar__link {
+    font-size: 0.9rem;
 }
 
-.post>.menu__link::before {
-  content: "post";
-  background-color: var(--api-method-post-color);
+.navbar .DocSearch-Button {
+    --docsearch-key-background: var(--ifm-background-color);
+    --docsearch-key-color: var(--ifm-color-content-secondary);
+    --docsearch-subtle-color: var(--wd-border);
+    border: 1px solid var(--wd-border);
+    border-radius: var(--ifm-global-radius);
+    background-color: var(--ifm-background-surface-color);
+    color: var(--ifm-color-content-secondary);
 }
 
-.delete>.menu__link::before {
-  content: "del";
-  background-color: var(--api-method-delete-color);
+.navbar .DocSearch-Button:hover {
+    background-color: var(--wd-tint);
 }
 
-.patch>.menu__link::before {
-  content: "patch";
-  background-color: var(--api-method-patch-color);
+.markdown > h1:first-child,
+.markdown > header > h1 {
+    font-size: clamp(2.15rem, 3.5vw, 3rem);
+    letter-spacing: -0.045em;
+    line-height: 1.1;
+}
+
+.markdown h2,
+.markdown h3 {
+    letter-spacing: -0.025em;
+}
+
+.markdown a:not([class]) {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+}
+
+.pagination-nav__link {
+    border-color: var(--wd-border);
+}
+
+.footer {
+    --ifm-footer-background-color: var(--ifm-background-surface-color);
+    --ifm-footer-color: var(--ifm-color-content-secondary);
+    --ifm-footer-link-color: var(--ifm-color-content-secondary);
+    --ifm-footer-title-color: var(--ifm-color-content);
+    border-top: 1px solid var(--wd-border);
+}
+
+:focus-visible {
+    outline: 2px solid var(--ifm-color-primary);
+    outline-offset: 3px;
+}
+
+/* HTTP method labels in the API sidebar */
+.api-method > .menu__link {
+    align-items: center;
+    justify-content: start;
+}
+
+.api-method > .menu__link::before {
+    width: 3.25rem;
+    line-height: 1.25rem;
+    font-family: var(--ifm-font-family-monospace);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    text-align: center;
+    border-radius: 3px;
+    margin-right: 0.6rem;
+    flex-shrink: 0;
+    color: #fff;
+}
+
+.get > .menu__link::before {
+    content: 'get';
+    background-color: var(--api-method-get-color);
+}
+
+.put > .menu__link::before {
+    content: 'put';
+    background-color: var(--api-method-put-color);
+}
+
+.post > .menu__link::before {
+    content: 'post';
+    background-color: var(--api-method-post-color);
+}
+
+.delete > .menu__link::before {
+    content: 'del';
+    background-color: var(--api-method-delete-color);
+}
+
+.patch > .menu__link::before {
+    content: 'patch';
+    background-color: var(--api-method-patch-color);
 }

@@ -1,23 +1,86 @@
-/**
- * CSS files with the .module.css suffix will be treated as CSS modules
- * and scoped locally.
- */
-
 .heroBanner {
-  padding: 4rem 0;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+    background: var(--wd-tint);
+    border-bottom: 1px solid var(--wd-border);
 }
 
-@media screen and (max-width: 996px) {
-  .heroBanner {
-    padding: 2rem;
-  }
+.heroLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.64fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.heroTitle {
+    font-size: clamp(2.7rem, 5vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -0.065em;
+    max-width: 13ch;
+    text-wrap: balance;
+    margin-bottom: 1rem;
+}
+
+.heroSubtitle {
+    max-width: 32ch;
+    color: var(--ifm-color-content-secondary);
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    margin-bottom: 1.75rem;
 }
 
 .buttons {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.buttons a {
+    padding: 0.65rem 1rem;
+}
+
+.secondaryButton {
+    --ifm-button-border-color: var(--wd-border);
+    --ifm-button-background-color: var(--ifm-background-color);
+    --ifm-button-color: var(--ifm-color-content);
+}
+
+.secondaryButton:hover {
+    --ifm-button-border-color: var(--ifm-color-primary);
+    --ifm-button-color: var(--ifm-color-primary);
+}
+
+.heroArt {
+    display: grid;
+    place-items: end center;
+    align-self: stretch;
+    min-height: 16rem;
+    overflow: hidden;
+    border: 1px solid var(--wd-hero-grid);
+    border-radius: var(--ifm-global-radius);
+    background-color: var(--wd-hero-panel);
+    background-image:
+        linear-gradient(var(--wd-hero-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--wd-hero-grid) 1px, transparent 1px);
+    background-size: 1.75rem 1.75rem;
+}
+
+.heroArt img {
+    display: block;
+    width: min(60%, 15.5rem);
+    height: auto;
+    margin-top: 1.25rem;
+}
+
+@media (max-width: 650px) {
+    .heroLayout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+    }
+
+    .heroArt {
+        min-height: unset;
+    }
+
+    .heroArt img {
+        width: min(42%, 10rem);
+    }
 }

@@ -6,7 +6,7 @@ import type * as Plugin from "@docusaurus/types/src/plugin";
 import type * as OpenApiPlugin from "docusaurus-plugin-openapi-docs";
 
 const config: Config = {
-  title: "Wildduck Mail Server",
+  title: "WildDuck Mail Server",
   tagline: "WildDuck is a scalable no-SPOF IMAP/POP3 mail server",
   url: "https://docs.wildduck.email",
   baseUrl: "/",
@@ -38,7 +38,7 @@ const config: Config = {
     {
       tagName: 'link',
       attributes: {
-        href: 'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap',
+        href: 'https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap',
         rel: 'stylesheet',
       },
     },
@@ -76,9 +76,9 @@ const config: Config = {
         },
       },
       navbar: {
-        title: "Wildduck Mail Server",
+        title: "WildDuck Mail Server",
         logo: {
-          alt: "Wildduck Mail Server logo",
+          alt: "WildDuck Mail Server logo",
           src: "img/duck.png",
         },
         items: [
@@ -102,7 +102,6 @@ const config: Config = {
         ],
       },
       footer: {
-        style: "dark",
         links: [
           {
             title: "Docs",
@@ -139,6 +138,14 @@ const config: Config = {
               {
                 href: "https://github.com/nodemailer/nodemailer",
                 label: "Nodemailer GitHub"
+              },
+              {
+                href: "https://github.com/zone-eu/zone-mta",
+                label: "ZoneMTA GitHub"
+              },
+              {
+                href: "https://github.com/zone-eu/kirin",
+                label: "Kirin GitHub"
               },
             ],
           },

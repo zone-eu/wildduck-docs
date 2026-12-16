@@ -44,7 +44,7 @@ Both password and TOTP checks are rate limited. By default it is allowed to make
 
 ## PGP
 
-WildDuck is able to encrypt all added messages with user's public PGP key, this includes messages received via inbound SMTP (Haraka with haraka-plugin-wildduck), messages uploaded from IMAP (Drafts, Sent Mail etc.) and messages uploaded by the MSA (if using zonemta-wildduck).
+WildDuck can encrypt messages with the user's public PGP key. This includes messages received through [inbound SMTP](/docs/architecture/inbound-smtp), IMAP uploads such as drafts and sent mail, and copies saved by the MSA through zonemta-wildduck.
 
 ## Auditing
 

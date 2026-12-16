@@ -72,14 +72,10 @@ const QuickLinks = [
 
 function Feature({ title, image, description }) {
     return (
-        <div className={clsx('col col--4')}>
-            <div className={clsx('padding--md', styles.featureCard)}>
-                <div className={styles.featureImageWrapper}>
-                    <img src={image} alt={title} className={styles.featureImage} loading="lazy" />
-                </div>
-                <Heading as="h3">{title}</Heading>
-                <p>{description}</p>
-            </div>
+        <div className={styles.feature}>
+            <img src={image} alt="" className={styles.featureImage} loading="lazy" />
+            <Heading as="h3">{title}</Heading>
+            <p>{description}</p>
         </div>
     );
 }
@@ -89,71 +85,62 @@ function QuickLink({ label, to, href, description }) {
     const linkProps = to ? { to } : { href, target: '_blank', rel: 'noopener noreferrer' };
 
     return (
-        <div className="col col--4">
-            <LinkComponent {...linkProps} className={styles.quickLink}>
-                <div className={styles.quickLinkInner}>
-                    <strong>{label}</strong>
-                    <span>{description}</span>
-                </div>
-            </LinkComponent>
-        </div>
+        <LinkComponent {...linkProps} className={styles.quickLink}>
+            <span className={styles.quickLinkText}>
+                <strong>{label}</strong>
+                <span>{description}</span>
+            </span>
+            <span aria-hidden="true">{to ? '→' : '↗'}</span>
+        </LinkComponent>
     );
 }
 
 export default function HomepageFeatures() {
     return (
         <>
-            <section className={styles.callout}>
-                <div className="container">
-                    <div className={clsx('row')}>
-                        <div className="col col--10 col--offset-1">
-                            <p className={styles.calloutText}>
-                                WildDuck is a modern IMAP/POP3 server built on Node.js and MongoDB. Bundle it with{' '}
-                                <Link to="/docs/architecture/inbound-smtp">Haraka</Link> (inbound SMTP) and{' '}
-                                <Link to="/docs/architecture/outbound-smtp">ZoneMTA</Link> (outbound SMTP) for a complete mail server.
-                                Best suited for <strong>1000+ accounts</strong> that need horizontal scaling.
-                                For smaller setups, consider <a href="https://mailinabox.email/">Postfix+Dovecot</a>.
-                            </p>
-                        </div>
-                    </div>
+            <section className={clsx('container', styles.quickLinks)}>
+                <Heading as="h2" className={styles.sectionTitle}>
+                    Quick Links
+                </Heading>
+                <div className={styles.linkGrid}>
+                    {QuickLinks.map(link => (
+                        <QuickLink key={link.label} {...link} />
+                    ))}
                 </div>
             </section>
 
-            <section className={styles.features}>
-                <div className="container">
-                    <div className="row">
-                        {FeatureList.map((props, idx) => (
-                            <Feature key={idx} {...props} />
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            <section className={styles.quickLinks}>
-                <div className="container">
-                    <Heading as="h2" className={styles.sectionTitle}>Quick Links</Heading>
-                    <div className="row">
-                        {QuickLinks.map((props, idx) => (
-                            <QuickLink key={idx} {...props} />
-                        ))}
-                    </div>
+            <section className={clsx('container', styles.features)}>
+                <Heading as="h2" className={styles.sectionTitle}>
+                    Features
+                </Heading>
+                <p className={styles.overview}>
+                    WildDuck is a modern IMAP/POP3 server built on Node.js and MongoDB. Bundle it with{' '}
+                    <Link to="/docs/architecture/inbound-smtp#kirin">Kirin</Link> (inbound SMTP) and{' '}
+                    <Link to="/docs/architecture/outbound-smtp">ZoneMTA</Link> (outbound SMTP) for a complete mail server.
+                    Best suited for <strong>1000+ accounts</strong> that need horizontal scaling.
+                    For smaller setups, consider <a href="https://mailinabox.email/">Postfix+Dovecot</a>.
+                </p>
+                <div className={styles.featureGrid}>
+                    {FeatureList.map(feature => (
+                        <Feature key={feature.title} {...feature} />
+                    ))}
                 </div>
             </section>
 
             <section className={styles.demo}>
-                <div className="container">
-                    <div className={clsx('row')}>
-                        <div className="col col--10 col--offset-1 text--center">
-                            <Heading as="h2" className={styles.sectionTitle}>Try It Out</Heading>
-                            <img src="/img/sprites/writing_email.png" alt="Try WildDuck" className={styles.demoImage} loading="lazy" />
-                            <p>
-                                <a href="https://webmail.wildduck.email/">webmail.wildduck.email</a> is a live demo.
-                                Register a free <strong>@wildduck.email</strong> address and test with the web client or your own IMAP app.
-                            </p>
-                            <p className={styles.smallNote}>
-                                Outbound delivery from wildduck.email is disabled to prevent spam abuse.
-                            </p>
-                        </div>
+                <div className={clsx('container', styles.demoLayout)}>
+                    <img src="/img/sprites/writing_email.png" alt="" className={styles.demoImage} loading="lazy" />
+                    <div>
+                        <Heading as="h2" className={styles.sectionTitle}>
+                            Try It Out
+                        </Heading>
+                        <p>
+                            <a href="https://webmail.wildduck.email/">webmail.wildduck.email</a> is a live demo.
+                            Register a free <strong>@wildduck.email</strong> address and test with the web client or your own IMAP app.
+                        </p>
+                        <p className={styles.smallNote}>
+                            Outbound delivery from wildduck.email is disabled to prevent spam abuse.
+                        </p>
                     </div>
                 </div>
             </section>
